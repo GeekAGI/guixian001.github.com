@@ -1,0 +1,483 @@
+<!doctype html><html lang=zh-cn data-theme=light data-reader-font=sans data-reader-size=md><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><script>(function(){var e,t,n,s=document.documentElement;try{t=localStorage.getItem("pb-theme"),(t==="dark"||t==="light")&&(s.dataset.theme=t),n=localStorage.getItem("pb-font"),(n==="sans"||n==="serif")&&(s.dataset.readerFont=n),e=localStorage.getItem("pb-size"),(e==="sm"||e==="md"||e==="lg")&&(s.dataset.readerSize=e)}catch{}})()</script><title>Python 工匠读书笔记 5：异常和错误处理 · Guixian 的日常记录</title><meta name=description content='[toc] 基础知识 优先使用异常捕获 一个简单函数 写一个简单的函数，它接收一个整数参数，返回对它加1后的结果。 def incr_by_one(value): """对输入整数加1，返回新的值 :param value: 整型，或者可以转成整型的字符串 :return: 整型 …'><link rel=canonical href=https://blog.chenguixian.com/post/python/python-craftman-exception/><meta property="og:title" content="Python 工匠读书笔记 5：异常和错误处理 · Guixian 的日常记录"><meta property="og:description" content='[toc] 基础知识 优先使用异常捕获 一个简单函数 写一个简单的函数，它接收一个整数参数，返回对它加1后的结果。 def incr_by_one(value): """对输入整数加1，返回新的值 :param value: 整型，或者可以转成整型的字符串 :return: 整型 …'><meta property="og:type" content="article"><meta property="og:url" content="https://blog.chenguixian.com/post/python/python-craftman-exception/"><meta property="og:site_name" content="Guixian 的日常记录"><link rel=icon type=image/svg+xml href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ebe4d3'/%3E%3Cpath d='M9 7h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z' fill='%23fdfbf5' stroke='%23b38230' stroke-width='2'/%3E%3Cpath d='M12 12h8M12 16h6' stroke='%23221f1a' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E"><link rel=stylesheet href=/css/tokens.css><link rel=stylesheet href=/css/main.css><link rel=stylesheet href=/css/syntax.css><script async src="https://www.googletagmanager.com/gtag/js?id=G-T2MFM23ZJM"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date),gtag("config","G-T2MFM23ZJM",{anonymize_ip:!0})</script></head><body><header class=pb-header><div class="pb-container pb-header__inner"><div class=pb-header__left><a class=pb-brand-mark href=/ aria-label="Guixian 的日常记录 首页"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5.0 016.5 2H19a1 1 0 011 1v18a1 1 0 01-1 1H6.5a1 1 0 010-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg></a><nav class=pb-breadcrumb aria-label=面包屑导航><a class=pb-plaque href=/><span>blog ✦ chenguixian ✦ com</span>
+</a><span class=pb-breadcrumb__sep>/</span>
+<a class=pb-breadcrumb__link href=/categories/python/>Python</a>
+<span class=pb-breadcrumb__sep>/</span>
+<span class=pb-breadcrumb__current title="Python 工匠读书笔记 5：异常和错误处理">Python 工匠读书笔记 5：异常和错误处理</span></nav></div><nav class=pb-nav aria-label=主导航><a class=pb-nav__link href=/>书架</a><a class="pb-nav__link is-active" href=/post/>归档</a><a class=pb-nav__link href=/categories/>分类</a><a class=pb-nav__link href=/categories/%E5%B0%8F%E8%B4%A4%E5%91%A8%E5%88%8A/>周刊</a><a class=pb-nav__link href=/bookmarks/>收藏</a><a class=pb-nav__link href=/tags/>标签</a></nav><div class=pb-header__actions><button type=button class=pb-search-btn data-search-trigger aria-label=打开全局搜索>
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+<span class=pb-search-btn__label>搜索</span>
+<kbd class=pb-kbd>⌘K</kbd>
+</button>
+<button type=button class=pb-icon-btn data-theme-toggle aria-label=切换亮暗主题 title=切换亮暗主题>
+<svg class="pb-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 009 9 9 9 0 11-9-9z"/></svg>
+<svg class="pb-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+</button>
+<button type=button class="pb-icon-btn pb-menu-toggle" data-menu-toggle aria-label=展开导航菜单 aria-expanded=false>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg></button></div></div><div class=pb-mobile-drawer data-mobile-drawer><div class=pb-mobile-drawer__links><a class=pb-nav__link href=/>书架</a><a class="pb-nav__link is-active" href=/post/>归档</a><a class=pb-nav__link href=/categories/>分类</a><a class=pb-nav__link href=/categories/%E5%B0%8F%E8%B4%A4%E5%91%A8%E5%88%8A/>周刊</a><a class=pb-nav__link href=/bookmarks/>收藏</a><a class=pb-nav__link href=/tags/>标签</a></div></div></header><main class=pb-main><script type=application/json id=pb-article-data>{"accent":"#9e5c3b","audio":"","author":"Chen Guixian","category":"Python","coverDark":"#2e2622","coverLight":"#ecdfd5","date":"2022.11.18","displayUrl":"blog.chenguixian.com/post/python/python-craftman-exception","excerpt":"[toc] 基础知识 优先使用异常捕获 一个简单函数 写一个简单的函数，它接收一个整数参数，返回对它加1后的结果。 def incr_by_one(value): \u0026#34;\u0026#34;\u0026#34;对输入整数加1，返回新的值 :param …","pattern":"grid","readingTime":"约 11 分钟","siteTagline":"blog ✦ chenguixian ✦ com","siteTitle":"Guixian 的日常记录","slug":"python-craftman-exception","title":"Python 工匠读书笔记 5：异常和错误处理","url":"https://blog.chenguixian.com/post/python/python-craftman-exception/","vol":"VOL.05"}</script><div class=pb-container><div class=pb-article-layout><div class=pb-reader-wrap><div class=pb-tuner role=region aria-label=阅读器调节栏><a class=pb-tuner__back href=/categories/python/><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+<span>返回 Python</span></a><div class=pb-tuner__controls><div class=pb-seg role=group aria-label=字体切换><button type=button class=pb-seg__btn data-font-btn=sans>黑体</button>
+<button type=button class=pb-seg__btn data-font-btn=serif>宋体</button></div><div class=pb-seg role=group aria-label=字号切换><button type=button class=pb-seg__btn data-size-btn=sm>A-</button>
+<button type=button class=pb-seg__btn data-size-btn=md>标准</button>
+<button type=button class=pb-seg__btn data-size-btn=lg>A+</button></div><button type=button class=pb-tts-btn data-tts-toggle aria-expanded=false aria-controls=pb-tts-bar title=朗读本文>
+<svg class="pb-tts-btn__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg>
+<span class=pb-tts-btn__bars aria-hidden=true><i></i><i></i><i></i></span>
+<span data-tts-btn-label>朗读</span>
+</button><button type=button class=pb-tuner-toc-btn data-toc-drawer-toggle aria-expanded=false aria-controls=pb-side-toc>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
+<span>目录</span>
+</button><button type=button class=pb-share-btn data-share-open>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1.0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1.0 2 .9 2 2"/></svg>
+<span>分享卡片</span></button></div></div><article class=pb-article-sheet><header class=pb-article-head><div class=pb-article-head__eyebrow><a class=pb-cat-pill href=/categories/python/>Python</a>
+<span>·</span>
+<span>VOL.05</span></div><h1 class=pb-article-head__title>Python 工匠读书笔记 5：异常和错误处理</h1><div class=pb-article-head__meta><span class=pb-article-head__meta-item>作者：Chen Guixian</span>
+<span class=pb-article-head__meta-item>发布于 2022-11-18</span><span class=pb-article-head__meta-item>约 11 分钟 · 5408 字</span></div></header><div class=pb-toc data-toc><button type=button class=pb-toc__toggle data-toc-toggle aria-expanded=false>
+<span>本篇目录
+<span class=pb-toc__count>(21 个小节)</span>
+</span><svg class="pb-toc__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class=pb-toc__body><nav id=TableOfContents><ul><li><ul><li><a href=#基础知识>基础知识</a><ul><li><a href=#优先使用异常捕获>优先使用异常捕获</a></li><li><a href=#try-语句常用知识>try 语句常用知识</a></li><li><a href=#抛出异常而不是返回错误>抛出异常，而不是返回错误</a></li><li><a href=#使用上下文管理器>使用上下文管理器</a></li></ul></li><li><a href=#案例故事>案例故事</a><ul><li><a href=#提前奔溃也挺好>提前奔溃也挺好</a></li><li><a href=#异常与抽象的一致性>异常与抽象的一致性</a></li></ul></li><li><a href=#编程建议>编程建议</a><ul><li><a href=#不要随意忽略异常>不要随意忽略异常</a></li><li><a href=#不要手动做数据校验>不要手动做数据校验</a></li><li><a href=#抛出可区分的异常>抛出可区分的异常</a></li><li><a href=#不要使用-assert-来检查参数合法性>不要使用 assert 来检查参数合法性</a></li><li><a href=#无需处理是最好的错误处理>无需处理是最好的错误处理</a></li></ul></li><li><a href=#总结>总结</a><ul><li><a href=#基础知识-1>基础知识</a></li><li><a href=#错误处理和参数校验>错误处理和参数校验</a></li><li><a href=#当你捕获异常时>当你捕获异常时</a></li><li><a href=#当你抛出异常时>当你抛出异常时</a></li></ul></li><li><a href=#参考>参考</a></li></ul></li></ul></nav></div></div><div class=pb-prose id=pb-article-body><p>[toc]</p><h2 id=基础知识>基础知识</h2><h3 id=优先使用异常捕获>优先使用异常捕获</h3><h4 id=一个简单函数>一个简单函数</h4><p>写一个简单的函数，它接收一个整数参数，返回对它加1后的结果。</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=k>def</span> <span class=nf>incr_by_one</span><span class=p>(</span><span class=n>value</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;&#34;&#34;对输入整数加1，返回新的值
+</span></span></span><span class=line><span class=cl><span class=s2>
+</span></span></span><span class=line><span class=cl><span class=s2>    :param value: 整型，或者可以转成整型的字符串
+</span></span></span><span class=line><span class=cl><span class=s2>    :return: 整型结果
+</span></span></span><span class=line><span class=cl><span class=s2>    &#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=nb>isinstance</span><span class=p>(</span><span class=n>value</span><span class=p>,</span> <span class=nb>int</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>        <span class=k>return</span> <span class=n>value</span> <span class=o>+</span> <span class=mi>1</span>
+</span></span><span class=line><span class=cl>    <span class=k>elif</span> <span class=nb>isinstance</span><span class=p>(</span><span class=n>value</span><span class=p>,</span> <span class=nb>str</span><span class=p>)</span> <span class=ow>and</span> <span class=n>value</span><span class=o>.</span><span class=n>isdigit</span><span class=p>():</span>
+</span></span><span class=line><span class=cl>        <span class=k>return</span> <span class=nb>int</span><span class=p>(</span><span class=n>value</span><span class=p>)</span> <span class=o>+</span> <span class=mi>1</span>
+</span></span><span class=line><span class=cl>    <span class=k>else</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s1>&#39;Unable to perform incr for value: &#34;</span><span class=si>{</span><span class=n>value</span><span class=si>}</span><span class=s1>&#34;&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        
+</span></span><span class=line><span class=cl>        
+</span></span><span class=line><span class=cl><span class=k>def</span> <span class=nf>incr_by_one</span><span class=p>(</span><span class=n>value</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;&#34;&#34;对输入整数加1，返回新的值
+</span></span></span><span class=line><span class=cl><span class=s2>
+</span></span></span><span class=line><span class=cl><span class=s2>    :param value: 整型，或者可以转成整型的字符串
+</span></span></span><span class=line><span class=cl><span class=s2>    :return: 整型结果
+</span></span></span><span class=line><span class=cl><span class=s2>    &#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>    <span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=k>return</span> <span class=nb>int</span><span class=p>(</span><span class=n>value</span><span class=p>)</span> <span class=o>+</span> <span class=mi>1</span>
+</span></span><span class=line><span class=cl>    <span class=k>except</span> <span class=p>(</span><span class=ne>TypeError</span><span class=p>,</span> <span class=ne>ValueError</span><span class=p>)</span> <span class=k>as</span> <span class=n>e</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s1>&#39;Unable to perform incr for value: &#34;</span><span class=si>{</span><span class=n>value</span><span class=si>}</span><span class=s1>&#34;, error: </span><span class=si>{</span><span class=n>e</span><span class=si>}</span><span class=s1>&#39;</span><span class=p>)</span>
+</span></span></code></pre></div><h4 id=两种编程风格>两种编程风格</h4><ul><li>LBLY（look befor you leap） 三思而后行</li><li>EAFP（easier to ask for forgiveness than permission） 获取原谅比许可简单</li></ul><h4 id=小结>小结</h4><ol><li>Python 社区偏于使用基于异常捕获的 EAFP 风格</li><li>代码更为精简，不需要开发者用分支完全覆盖各种可能出错的情况，只需要捕获可能发生的异常即可</li><li>EAFP 的代码通常性能更好 如果是 &lsquo;73&rsquo; LBLY 每次调用都需要进行额外的 isinstance 和 isdigit 的判断。EAFP 每次调用直接进行转换，返回结果</li><li>Python 的抛出和捕获异常比较轻量</li></ol><h3 id=try-语句常用知识>try 语句常用知识</h3><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=k>def</span> <span class=nf>safe_int</span><span class=p>(</span><span class=n>value</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;&#34;&#34;尝试把输入转换为整数&#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>    <span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=k>return</span> <span class=nb>int</span><span class=p>(</span><span class=n>value</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>except</span> <span class=ne>TypeError</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=c1># 当某类异常被抛出时，将会执行对应 except 下的语句</span>
+</span></span><span class=line><span class=cl>        <span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s1>&#39;type error: </span><span class=si>{</span><span class=nb>type</span><span class=p>(</span><span class=n>value</span><span class=p>)</span><span class=si>}</span><span class=s1> is invalid&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>except</span> <span class=ne>ValueError</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=c1># 你可以在一个 try 语句块下写多个 except</span>
+</span></span><span class=line><span class=cl>        <span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s1>&#39;value error: </span><span class=si>{</span><span class=n>value</span><span class=si>}</span><span class=s1> is invalid&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>finally</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=c1># finally 里的语句，无论如何都会被执行，哪怕已经执行了return</span>
+</span></span><span class=line><span class=cl>        <span class=nb>print</span><span class=p>(</span><span class=s1>&#39;function completed&#39;</span><span class=p>)</span>
+</span></span></code></pre></div><h4 id=把更精确的-except-放在前面>把更精确的 except 放在前面</h4><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=k>def</span> <span class=nf>incr_by_key</span><span class=p>(</span><span class=n>d</span><span class=p>,</span> <span class=n>key</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>    <span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=n>d</span><span class=p>[</span><span class=n>key</span><span class=p>]</span> <span class=o>+=</span> <span class=mi>1</span>
+</span></span><span class=line><span class=cl>    <span class=k>except</span> <span class=ne>Exception</span> <span class=k>as</span> <span class=n>e</span><span class=p>:</span> <span class=err>➊</span>
+</span></span><span class=line><span class=cl>        <span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s1>&#39;Unknown error: </span><span class=si>{</span><span class=n>e</span><span class=si>}</span><span class=s1>&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>except</span> <span class=ne>KeyError</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s1>&#39;key </span><span class=si>{</span><span class=n>key</span><span class=si>}</span><span class=s1> does not exists&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        
+</span></span><span class=line><span class=cl>        
+</span></span><span class=line><span class=cl><span class=k>def</span> <span class=nf>incr_by_key</span><span class=p>(</span><span class=n>d</span><span class=p>,</span> <span class=n>key</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>    <span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=n>d</span><span class=p>[</span><span class=n>key</span><span class=p>]</span> <span class=o>+=</span> <span class=mi>1</span>
+</span></span><span class=line><span class=cl>    <span class=k>except</span> <span class=ne>KeyError</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s1>&#39;key </span><span class=si>{</span><span class=n>key</span><span class=si>}</span><span class=s1> does not exists&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>except</span> <span class=ne>Exception</span> <span class=k>as</span> <span class=n>e</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s1>&#39;Unknown error: </span><span class=si>{</span><span class=n>e</span><span class=si>}</span><span class=s1>&#39;</span><span class=p>)</span>
+</span></span></code></pre></div><h4 id=使用-else-分支>使用 else 分支</h4><p>在使用 try 捕获异常的时候，有时需要再仅一切正常的时候做某件事</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=c1>#同步用户资料到外部系统，仅当同步成功时发送通知消息</span>
+</span></span><span class=line><span class=cl><span class=n>sync_succeeded</span> <span class=o>=</span> <span class=kc>False</span>
+</span></span><span class=line><span class=cl><span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>    <span class=n>sync_profile</span><span class=p>(</span><span class=n>user</span><span class=o>.</span><span class=n>profile</span><span class=p>,</span> <span class=n>to_external</span><span class=o>=</span><span class=kc>True</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=n>sync_succeeded</span> <span class=o>=</span> <span class=kc>True</span>
+</span></span><span class=line><span class=cl><span class=k>except</span> <span class=ne>Exception</span> <span class=k>as</span> <span class=n>e</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>    <span class=nb>print</span><span class=p>(</span><span class=s2>&#34;Error while syncing user profile&#34;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=k>if</span> <span class=n>sync_succeeded</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>    <span class=n>send_notification</span><span class=p>(</span><span class=n>user</span><span class=p>,</span> <span class=s1>&#39;profile sync succeeded&#39;</span><span class=p>)</span>
+</span></span></code></pre></div><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>    <span class=n>sync_profile</span><span class=p>(</span><span class=n>user</span><span class=o>.</span><span class=n>profile</span><span class=p>,</span> <span class=n>to_external</span><span class=o>=</span><span class=kc>True</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=k>except</span> <span class=ne>Exception</span> <span class=k>as</span> <span class=n>e</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>    <span class=nb>print</span><span class=p>(</span><span class=s2>&#34;Error while syncing user profile&#34;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=k>else</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>    <span class=n>send_notification</span><span class=p>(</span><span class=n>user</span><span class=p>,</span> <span class=s1>&#39;profile sync succeeded&#39;</span><span class=p>)</span>
+</span></span></code></pre></div><p>异常捕获里面的 else 标识：当 try 的语句没有异常时，才执行 else 里面的内容。需要注意：如果程序里面的 try 在碰到 return、break 等跳转语句中断本次异常捕获，那么即使没有抛出异常，那么 else 分支里面的逻辑也不会被执行。</p><h4 id=使用-空-raise-语句>使用 空 raise 语句</h4><p>场景：在处理异常时，有时我们只是想记录下某个异常，然后把它重新抛出，交由上层处理。</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=k>def</span> <span class=nf>incr_by_key</span><span class=p>(</span><span class=n>d</span><span class=p>,</span> <span class=n>key</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>    <span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=n>d</span><span class=p>[</span><span class=n>key</span><span class=p>]</span> <span class=o>+=</span> <span class=mi>1</span>
+</span></span><span class=line><span class=cl>    <span class=k>except</span> <span class=ne>KeyError</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s1>&#39;key </span><span class=si>{</span><span class=n>key</span><span class=si>}</span><span class=s1> does not exists, re-raise the exception&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        <span class=k>raise</span>
+</span></span></code></pre></div><h3 id=抛出异常而不是返回错误>抛出异常，而不是返回错误</h3><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=k>def</span> <span class=nf>create_item</span><span class=p>(</span><span class=n>name</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;&#34;&#34;接收名称，创建 Item 对象
+</span></span></span><span class=line><span class=cl><span class=s2>
+</span></span></span><span class=line><span class=cl><span class=s2>    :return: (对象, 错误信息)，成功时错误信息为 &#39;&#39;
+</span></span></span><span class=line><span class=cl><span class=s2>    &#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=nb>len</span><span class=p>(</span><span class=n>name</span><span class=p>)</span> <span class=o>&gt;</span> <span class=n>MAX_LENGTH_OF_NAME</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=k>return</span> <span class=kc>None</span><span class=p>,</span> <span class=s1>&#39;name of item is too long&#39;</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=nb>len</span><span class=p>(</span><span class=n>get_current_items</span><span class=p>())</span> <span class=o>&gt;</span> <span class=n>MAX_ITEMS_QUOTA</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=k>return</span> <span class=kc>None</span><span class=p>,</span> <span class=s1>&#39;items is full&#39;</span>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=n>Item</span><span class=p>(</span><span class=n>name</span><span class=o>=</span><span class=n>name</span><span class=p>),</span> <span class=s1>&#39;&#39;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>def</span> <span class=nf>create_from_input</span><span class=p>():</span>
+</span></span><span class=line><span class=cl>    <span class=n>name</span> <span class=o>=</span> <span class=nb>input</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>    <span class=n>item</span><span class=p>,</span> <span class=n>err_msg</span> <span class=o>=</span> <span class=n>create_item</span><span class=p>(</span><span class=n>name</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=n>err_msg</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s1>&#39;create item failed: </span><span class=si>{</span><span class=n>err_msg</span><span class=si>}</span><span class=s1>&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>else</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=nb>print</span><span class=p>(</span><span class=s1>&#39;item&lt;</span><span class=si>{name}</span><span class=s1>&gt; created&#39;</span><span class=p>)</span>
+</span></span></code></pre></div><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=k>class</span> <span class=nc>CreateItemError</span><span class=p>(</span><span class=ne>Exception</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;&#34;&#34;创建 Item 失败&#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>def</span> <span class=nf>create_item</span><span class=p>(</span><span class=n>name</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;&#34;&#34;创建一个新的Item
+</span></span></span><span class=line><span class=cl><span class=s2>
+</span></span></span><span class=line><span class=cl><span class=s2>    :raises: 当无法创建时抛出 CreateItemError
+</span></span></span><span class=line><span class=cl><span class=s2>    &#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=nb>len</span><span class=p>(</span><span class=n>name</span><span class=p>)</span> <span class=o>&gt;</span> <span class=n>MAX_LENGTH_OF_NAME</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=k>raise</span> <span class=n>CreateItemError</span><span class=p>(</span><span class=s1>&#39;name of item is too long&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=nb>len</span><span class=p>(</span><span class=n>get_current_items</span><span class=p>())</span> <span class=o>&gt;</span> <span class=n>MAX_ITEMS_QUOTA</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=k>raise</span> <span class=n>CreateItemError</span><span class=p>(</span><span class=s1>&#39;items is full&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=n>Item</span><span class=p>(</span><span class=n>name</span><span class=o>=</span><span class=n>name</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>def</span> <span class=nf>create_from_input</span><span class=p>():</span>
+</span></span><span class=line><span class=cl>    <span class=n>name</span> <span class=o>=</span> <span class=nb>input</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>    <span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=n>item</span> <span class=o>=</span> <span class=n>create_item</span><span class=p>(</span><span class=n>name</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>except</span> <span class=n>CreateItemError</span> <span class=k>as</span> <span class=n>e</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s1>&#39;create item failed: </span><span class=si>{</span><span class=n>e</span><span class=si>}</span><span class=s1>&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>else</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s1>&#39;item&lt;</span><span class=si>{</span><span class=n>name</span><span class=si>}</span><span class=s1>&gt; created&#39;</span><span class=p>)</span>
+</span></span></code></pre></div><p>优点：</p><ul><li>返回错误并非解决此类问题的最佳办法。这是因为这种做法会增加调用方处理错误的成本，尤其是当许多函数遵循这个规范，并且有很多层调用关系时。Python有完善的异常机制。</li><li><strong>新函数拥有更稳定的返回值类型</strong>，它永远只会返回Item类型或是抛出异常。</li><li><strong>异常在被捕获前会不断往调用栈上层汇报</strong>。因此create_item()的直接调用方也可以完全不处理CreateItemError，而交由更上层处理。异常的这个特点给了我们更多灵活性，但同时也带来了更大的风险。具体来说，假如程序缺少一个顶级的统一异常处理逻辑，那么某个被所有人忽视了的异常可能会层层上报，最终弄垮整个程序。</li></ul><h3 id=使用上下文管理器>使用上下文管理器</h3><p>with 与异常关系也比较密切。</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=c1>#使用with 打开文件，文件描述符会在作用域结束后自动被释放</span>
+</span></span><span class=line><span class=cl><span class=k>with</span> <span class=nb>open</span><span class=p>(</span><span class=s1>&#39;foo.txt&#39;</span><span class=p>)</span> <span class=k>as</span> <span class=n>fp</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>    <span class=n>content</span> <span class=o>=</span> <span class=n>fp</span><span class=o>.</span><span class=n>read</span><span class=p>()</span>
+</span></span></code></pre></div><p>要创建一个上下文管理器，只要实现__enter__和__exit__两个魔法方法即可。</p><h4 id=替代-finally-语句清理资源>替代 finally 语句清理资源</h4><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=n>conn</span> <span class=o>=</span> <span class=n>create_conn</span><span class=p>(</span><span class=n>host</span><span class=p>,</span> <span class=n>port</span><span class=p>,</span> <span class=n>timeout</span><span class=o>=</span><span class=kc>None</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>    <span class=n>conn</span><span class=o>.</span><span class=n>send_text</span><span class=p>(</span><span class=s1>&#39;Hello, world!&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=k>except</span> <span class=ne>Exception</span> <span class=k>as</span> <span class=n>e</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>    <span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s1>&#39;Unable to use connection: </span><span class=si>{</span><span class=n>e</span><span class=si>}</span><span class=s1>&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=k>finally</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>    <span class=n>conn</span><span class=o>.</span><span class=n>close</span><span class=p>()</span>
+</span></span></code></pre></div><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=k>class</span> <span class=nc>create_conn_obj</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;&#34;&#34;创建连接对象，并在退出上下文时自动关闭&#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>    <span class=k>def</span> <span class=fm>__init__</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>host</span><span class=p>,</span> <span class=n>port</span><span class=p>,</span> <span class=n>timeout</span><span class=o>=</span><span class=kc>None</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>        <span class=bp>self</span><span class=o>.</span><span class=n>conn</span> <span class=o>=</span> <span class=n>create_conn</span><span class=p>(</span><span class=n>host</span><span class=p>,</span> <span class=n>port</span><span class=p>,</span> <span class=n>timeout</span><span class=o>=</span><span class=n>timeout</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>def</span> <span class=fm>__enter__</span><span class=p>(</span><span class=bp>self</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>        <span class=k>return</span> <span class=bp>self</span><span class=o>.</span><span class=n>conn</span>
+</span></span><span class=line><span class=cl>    <span class=k>def</span> <span class=fm>__exit__</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>exc_type</span><span class=p>,</span> <span class=n>exc_value</span><span class=p>,</span> <span class=n>traceback</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>        <span class=c1># __exit__会在管理器退出时调用</span>
+</span></span><span class=line><span class=cl>        <span class=bp>self</span><span class=o>.</span><span class=n>conn</span><span class=o>.</span><span class=n>close</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>        <span class=k>return</span> <span class=kc>False</span>
+</span></span><span class=line><span class=cl>      
+</span></span><span class=line><span class=cl>      
+</span></span><span class=line><span class=cl><span class=c1>#使用上下文管理器创建连接</span>
+</span></span><span class=line><span class=cl><span class=k>with</span> <span class=n>create_conn_obj</span><span class=p>(</span><span class=n>host</span><span class=p>,</span> <span class=n>port</span><span class=p>,</span> <span class=n>timeout</span><span class=o>=</span><span class=kc>None</span><span class=p>)</span> <span class=k>as</span> <span class=n>conn</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>    <span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=n>conn</span><span class=o>.</span><span class=n>send_text</span><span class=p>(</span><span class=s1>&#39;Hello, world!&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>except</span> <span class=ne>Exception</span> <span class=k>as</span> <span class=n>e</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s1>&#39;Unable to use connection: </span><span class=si>{</span><span class=n>e</span><span class=si>}</span><span class=s1>&#39;</span><span class=p>)</span>
+</span></span></code></pre></div><h4 id=用于忽略异常>用于忽略异常</h4><p>场景：有时程序会抛出一些不影响正常执行逻辑的异常。当你在关闭某个连接时，假如它已经是关闭状态了，解释器就会抛出AlreadyClosedError异常。这时，为了让程序正常运行下去，你必须用try语句来捕获并忽略这个异常。</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-fallback data-lang=fallback><span class=line><span class=cl>try:
+</span></span><span class=line><span class=cl>    close_conn(conn)
+</span></span><span class=line><span class=cl>except AlreadyClosedError:
+</span></span><span class=line><span class=cl>    pass
+</span></span></code></pre></div><p>虽然这样的代码很简单，但没法复用。当项目中有很多地方要忽略这类异常时，这些try/except语句就会分布在各个角落，看上去非常凌乱。</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=k>class</span> <span class=nc>ignore_closed</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;&#34;&#34;忽略已经关闭的连接&#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>    <span class=k>def</span> <span class=fm>__enter__</span><span class=p>(</span><span class=bp>self</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>        <span class=k>pass</span>
+</span></span><span class=line><span class=cl>    <span class=k>def</span> <span class=fm>__exit__</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>exc_type</span><span class=p>,</span> <span class=n>exc_value</span><span class=p>,</span> <span class=n>traceback</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>        <span class=k>if</span> <span class=n>exc_type</span> <span class=o>==</span> <span class=n>AlreadyClosedError</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>            <span class=k>return</span> <span class=kc>True</span>
+</span></span><span class=line><span class=cl>        <span class=k>return</span> <span class=kc>False</span>
+</span></span><span class=line><span class=cl>        
+</span></span><span class=line><span class=cl><span class=k>with</span> <span class=n>ignore_closed</span><span class=p>():</span>
+</span></span><span class=line><span class=cl>    <span class=n>close_conn</span><span class=p>(</span><span class=n>conn</span><span class=p>)</span>
+</span></span></code></pre></div><h4 id=使用-contextmanager-装饰器>使用 contextmanager 装饰器</h4><p>目的：简化定义一个符合协议的管理器对象</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=kn>from</span> <span class=nn>contextlib</span> <span class=kn>import</span> <span class=n>contextmanager</span>
+</span></span><span class=line><span class=cl><span class=nd>@contextmanager</span>
+</span></span><span class=line><span class=cl><span class=k>def</span> <span class=nf>create_conn_obj</span><span class=p>(</span><span class=n>host</span><span class=p>,</span> <span class=n>port</span><span class=p>,</span> <span class=n>timeout</span><span class=o>=</span><span class=kc>None</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;&#34;&#34;创建连接对象，并在退出上下文时自动关闭&#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>    <span class=n>conn</span> <span class=o>=</span> <span class=n>create_conn</span><span class=p>(</span><span class=n>host</span><span class=p>,</span> <span class=n>port</span><span class=p>,</span> <span class=n>timeout</span><span class=o>=</span><span class=n>timeout</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=k>yield</span> <span class=n>conn</span> 
+</span></span><span class=line><span class=cl>    <span class=k>finally</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=n>conn</span><span class=o>.</span><span class=n>close</span><span class=p>()</span>
+</span></span></code></pre></div><h2 id=案例故事>案例故事</h2><h3 id=提前奔溃也挺好>提前奔溃也挺好</h3><p>精确捕获，不是模糊的 Exception</p><h3 id=异常与抽象的一致性>异常与抽象的一致性</h3><h4 id=一个小-demo>一个小 Demo</h4><p>Web API，定义了一些常见的异常。</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-fallback data-lang=fallback><span class=line><span class=cl>raise error_codes.UNABLE_TO_UPVOTE
+</span></span><span class=line><span class=cl>raise error_codes.USER_HAS_BEEN_BANNED
+</span></span><span class=line><span class=cl>...
+</span></span></code></pre></div><p><code>{PROJECT}/util/image/processor.py</code></p><div class=highlight><pre tabindex=0 class=chroma><code class=language-fallback data-lang=fallback><span class=line><span class=cl>def process_image(...):
+</span></span><span class=line><span class=cl>    try:
+</span></span><span class=line><span class=cl>        image = Image.open(fp)
+</span></span><span class=line><span class=cl>    except Exception:
+</span></span><span class=line><span class=cl>        raise error_codes.INVALID_IMAGE_UPLOADED
+</span></span><span class=line><span class=cl>    ...
+</span></span></code></pre></div><p>process_image()函数会尝试打开一个文件对象。假如该文件不是有效的图片格式，就抛出error_codes.INVALID_IMAGE_UPLOADED异常。该异常会被Django中间件捕获，最终给用户返回“INVALID_IMAGE_UPLOADED”（上传的图片格式有误）错误码响应。</p><p>问题：</p><ol><li>最初编写 process_image 调用这个函数就只有"处理用户上传图片的 POST 请求"，为了偷懒，直接抛出了一个 API 的异常</li><li>但是当需要编写一个后台运行的图片批处理脚本时，刚好可以服用这个函数。就会存在问题<ol><li>必须引入 API 的异常类依赖来捕获异常</li><li>比如捕获 INVALID_IMAGE_UPLOADED 异常。哪怕图片就不是由用户上传的。</li></ol></li></ol><h4 id=避免抛出抽象级别高于当前模块的异常>避免抛出抽象级别高于当前模块的异常</h4><ul><li>APIErrorCode异常类的意义在于，表达一种能直接被终端用户（人）识别并消费的“错误代码”。它是整个项目中最高层的抽象之一。</li><li>出于方便，在一个底层图像处理模块里抛出了它。这打破了process_image()函数的抽象一致性，导致我无法在后台脚本里复用它。</li></ul><p>最佳实践：</p><ol><li>让模块只抛出与当前抽象级别一致的异常；</li><li>让模块只抛出与当前抽象级别一致的异常；</li></ol><p>DEMO 调整：</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=c1># {PROJECT}/util/image/processor.py</span>
+</span></span><span class=line><span class=cl><span class=k>class</span> <span class=nc>ImageOpenError</span><span class=p>(</span><span class=ne>Exception</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;&#34;&#34;图像打开错误异常类
+</span></span></span><span class=line><span class=cl><span class=s2>    :param exc: 原始异常
+</span></span></span><span class=line><span class=cl><span class=s2>    &#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>    <span class=k>def</span> <span class=fm>__init__</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>exc</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>        <span class=bp>self</span><span class=o>.</span><span class=n>exc</span> <span class=o>=</span> <span class=n>exc</span>
+</span></span><span class=line><span class=cl>        <span class=c1># 调用异常父类方法，初始化错误信息</span>
+</span></span><span class=line><span class=cl>        <span class=nb>super</span><span class=p>()</span><span class=o>.</span><span class=fm>__init__</span><span class=p>(</span><span class=sa>f</span><span class=s1>&#39;Image open error: </span><span class=si>{</span><span class=bp>self</span><span class=o>.</span><span class=n>exc</span><span class=si>}</span><span class=s1>&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=k>def</span> <span class=nf>process_image</span><span class=p>(</span><span class=o>...</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>    <span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=n>image</span> <span class=o>=</span> <span class=n>Image</span><span class=o>.</span><span class=n>open</span><span class=p>(</span><span class=n>fp</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>except</span> <span class=ne>Exception</span> <span class=k>as</span> <span class=n>e</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=k>raise</span> <span class=n>ImageOpenError</span><span class=p>(</span><span class=n>exc</span><span class=o>=</span><span class=n>e</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=o>...</span> <span class=o>...</span>
+</span></span><span class=line><span class=cl>    
+</span></span><span class=line><span class=cl><span class=c1># {PROJECT}/app/views.py   </span>
+</span></span><span class=line><span class=cl><span class=k>def</span> <span class=nf>foo_view_function</span><span class=p>(</span><span class=n>request</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>    <span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=n>process_image</span><span class=p>(</span><span class=n>fp</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>except</span> <span class=n>ImageOpenError</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=k>raise</span> <span class=n>error_codes</span><span class=o>.</span><span class=n>INVALID_IMAGE_UPLOADED</span>
+</span></span></code></pre></div><h4 id=包装抽象级别低于当前模块的异常>包装抽象级别低于当前模块的异常</h4><p>避免抛出高于当前抽象级别的异常外，我们同样应该避免泄露低于当前抽象级别的异常。</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=o>&gt;&gt;&gt;</span> <span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl><span class=o>...</span>     <span class=n>requests</span><span class=o>.</span><span class=n>get</span><span class=p>(</span><span class=s1>&#39;https://www.invalid-host-foo.com&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=o>...</span> <span class=k>except</span> <span class=ne>Exception</span> <span class=k>as</span> <span class=n>e</span><span class=p>:</span>
+</span></span><span class=line><span class=cl><span class=o>...</span>     <span class=nb>print</span><span class=p>(</span><span class=nb>type</span><span class=p>(</span><span class=n>e</span><span class=p>))</span>
+</span></span><span class=line><span class=cl><span class=o>...</span>
+</span></span><span class=line><span class=cl><span class=o>&lt;</span><span class=k>class</span> <span class=err>&#39;</span><span class=nc>requests</span><span class=o>.</span><span class=n>exceptions</span><span class=o>.</span><span class=n>ConnectionError</span><span class=s1>&#39;&gt;</span>
+</span></span></code></pre></div><p>urllib3模块是requests依赖的低层实现细节，而这个细节在未来是有可能变动的。当某天requests真的要修改低层实现时，这些包装过的异常类，就可以避免对用户侧的错误处理逻辑产生不良影响。</p><h2 id=编程建议>编程建议</h2><h3 id=不要随意忽略异常>不要随意忽略异常</h3><ul><li>在 except 里面捕获并且处理，继续执行后面的代码</li><li>在 except 中捕获，并且发送通知，中断执行</li><li>不捕获异常，让异常继续向上抛</li></ul><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>    <span class=n>send_sms_notification</span><span class=p>(</span><span class=n>user</span><span class=p>,</span> <span class=n>message</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=k>except</span> <span class=n>RequestError</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>    <span class=k>pass</span>
+</span></span></code></pre></div><p>“这个短信通知根本不重要，即使失败了也没关系。”但即便这样，通过日志记录下这个异常总会更好：</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>    <span class=n>send_sms_notification</span><span class=p>(</span><span class=n>user</span><span class=p>,</span> <span class=n>message</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=k>except</span> <span class=n>RequestError</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>    <span class=n>logger</span><span class=o>.</span><span class=n>warning</span><span class=p>(</span><span class=s1>&#39;RequestError while sending SMS notification to </span><span class=si>%s</span><span class=s1>&#39;</span><span class=p>,</span> <span class=n>user</span><span class=o>.</span><span class=n>username</span><span class=p>)</span>
+</span></span></code></pre></div><h3 id=不要手动做数据校验>不要手动做数据校验</h3><ul><li>不要手动判断，使用一些造好的轮子。去抽出专门做数据校验的逻辑</li><li>pydantic、django serializer、wtforms 等等</li></ul><h3 id=抛出可区分的异常>抛出可区分的异常</h3><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=k>def</span> <span class=nf>create_from_input</span><span class=p>():</span>
+</span></span><span class=line><span class=cl>    <span class=n>name</span> <span class=o>=</span> <span class=nb>input</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>    <span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=n>item</span> <span class=o>=</span> <span class=n>create_item</span><span class=p>(</span><span class=n>name</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>except</span> <span class=n>CreateItemError</span> <span class=k>as</span> <span class=n>e</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s1>&#39;create item failed: </span><span class=si>{</span><span class=n>e</span><span class=si>}</span><span class=s1>&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>else</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s1>&#39;item&lt;</span><span class=si>{</span><span class=n>name</span><span class=si>}</span><span class=s1>&gt; created&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        
+</span></span><span class=line><span class=cl><span class=c1># 如果调用方想针对“items已满”这类错误增加一些特殊逻辑，比如清空所有items，我们就得把上面的代码改成下面这样</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>def</span> <span class=nf>create_from_input</span><span class=p>():</span>
+</span></span><span class=line><span class=cl>    <span class=n>name</span> <span class=o>=</span> <span class=nb>input</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>    <span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=n>item</span> <span class=o>=</span> <span class=n>create_item</span><span class=p>(</span><span class=n>name</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>except</span> <span class=n>CreateItemError</span> <span class=k>as</span> <span class=n>e</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=c1># 如果已满，清空所有 items</span>
+</span></span><span class=line><span class=cl>        <span class=k>if</span> <span class=nb>str</span><span class=p>(</span><span class=n>e</span><span class=p>)</span> <span class=o>==</span> <span class=s1>&#39;items is full&#39;</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>            <span class=n>clear_all_items</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>        <span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s1>&#39;create item failed: </span><span class=si>{</span><span class=n>e</span><span class=si>}</span><span class=s1>&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>else</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s1>&#39;item&lt;</span><span class=si>{</span><span class=n>name</span><span class=si>}</span><span class=s1>&gt; created&#39;</span><span class=p>)</span>
+</span></span></code></pre></div><ul><li>利用异常间的继承关系，设计一些更精准的异常子类</li></ul><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=k>class</span> <span class=nc>CreateItemError</span><span class=p>(</span><span class=ne>Exception</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;&#34;&#34;创建 Item 失败&#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>class</span> <span class=nc>CreateErrorItemsFull</span><span class=p>(</span><span class=n>CreateItemError</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;&#34;&#34;当前的Item 容器已满&#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>def</span> <span class=nf>create_item</span><span class=p>(</span><span class=n>name</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=nb>len</span><span class=p>(</span><span class=n>name</span><span class=p>)</span> <span class=o>&gt;</span> <span class=n>MAX_LENGTH_OF_NAME</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=k>raise</span> <span class=n>CreateItemError</span><span class=p>(</span><span class=s1>&#39;name of item is too long&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=nb>len</span><span class=p>(</span><span class=n>get_current_items</span><span class=p>())</span> <span class=o>&gt;</span> <span class=n>MAX_ITEMS_QUOTA</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=k>raise</span> <span class=n>CreateErrorItemsFull</span><span class=p>(</span><span class=s1>&#39;items is full&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=n>Item</span><span class=p>(</span><span class=n>name</span><span class=o>=</span><span class=n>name</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>  
+</span></span><span class=line><span class=cl>  
+</span></span><span class=line><span class=cl>  
+</span></span><span class=line><span class=cl><span class=k>def</span> <span class=nf>create_from_input</span><span class=p>():</span>
+</span></span><span class=line><span class=cl>    <span class=n>name</span> <span class=o>=</span> <span class=nb>input</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>    <span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=n>item</span> <span class=o>=</span> <span class=n>create_item</span><span class=p>(</span><span class=n>name</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>except</span> <span class=n>CreateErrorItemsFull</span> <span class=k>as</span> <span class=n>e</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=n>clear_all_items</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>        <span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s1>&#39;create item failed: </span><span class=si>{</span><span class=n>e</span><span class=si>}</span><span class=s1>&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>except</span> <span class=n>CreateItemError</span> <span class=k>as</span> <span class=n>e</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s1>&#39;create item failed: </span><span class=si>{</span><span class=n>e</span><span class=si>}</span><span class=s1>&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>else</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=nb>print</span><span class=p>(</span><span class=sa>f</span><span class=s1>&#39;item&lt;</span><span class=si>{</span><span class=n>name</span><span class=si>}</span><span class=s1>&gt; created&#39;</span><span class=p>)</span>  
+</span></span></code></pre></div><ul><li><p>除了设计更精确的异常子类外，你还可以创建一些包含额外属性的异常类，比如包含“错误代码”（error_code）的CreateItemError类</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=k>class</span> <span class=nc>CreateItemError</span><span class=p>(</span><span class=ne>Exception</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;&#34;&#34;创建 Item 失败
+</span></span></span><span class=line><span class=cl><span class=s2>
+</span></span></span><span class=line><span class=cl><span class=s2>    :param error_code: 错误代码
+</span></span></span><span class=line><span class=cl><span class=s2>    :param message: 错误信息
+</span></span></span><span class=line><span class=cl><span class=s2>    &#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>def</span> <span class=fm>__init__</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>error_code</span><span class=p>,</span> <span class=n>message</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>        <span class=bp>self</span><span class=o>.</span><span class=n>error_code</span> <span class=o>=</span> <span class=n>error_code</span>
+</span></span><span class=line><span class=cl>        <span class=bp>self</span><span class=o>.</span><span class=n>message</span> <span class=o>=</span> <span class=n>message</span>
+</span></span><span class=line><span class=cl>        <span class=nb>super</span><span class=p>()</span><span class=o>.</span><span class=fm>__init__</span><span class=p>(</span><span class=sa>f</span><span class=s1>&#39;</span><span class=si>{</span><span class=bp>self</span><span class=o>.</span><span class=n>error_code</span><span class=si>}</span><span class=s1> - </span><span class=si>{</span><span class=bp>self</span><span class=o>.</span><span class=n>message</span><span class=si>}</span><span class=s1>&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=c1># 抛出异常时指定 error_code</span>
+</span></span><span class=line><span class=cl><span class=k>raise</span> <span class=n>CreateItemError</span><span class=p>(</span><span class=s1>&#39;name_too_long&#39;</span><span class=p>,</span> <span class=s1>&#39;name of item is too long&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl><span class=k>raise</span> <span class=n>CreateItemError</span><span class=p>(</span><span class=s1>&#39;items_full&#39;</span><span class=p>,</span> <span class=s1>&#39;items is full&#39;</span><span class=p>)</span>
+</span></span></code></pre></div></li></ul><h3 id=不要使用-assert-来检查参数合法性>不要使用 assert 来检查参数合法性</h3><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=k>def</span> <span class=nf>print_string</span><span class=p>(</span><span class=n>s</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>    <span class=k>assert</span> <span class=nb>isinstance</span><span class=p>(</span><span class=n>s</span><span class=p>,</span> <span class=nb>str</span><span class=p>),</span> <span class=s1>&#39;s must be string&#39;</span>
+</span></span><span class=line><span class=cl>    <span class=nb>print</span><span class=p>(</span><span class=n>s</span><span class=p>)</span>
+</span></span></code></pre></div><p>assert是一个专供开发者调试程序的关键字。它所提供的断言检查，可以在执行Python时使用-O选项直接跳过。</p><p>不要使用 assert 来做参数校验，使用 raise 语句。</p><h3 id=无需处理是最好的错误处理>无需处理是最好的错误处理</h3><h4 id=一个小故事>一个小故事</h4><p>Tcl 语言设计的 unset 命令，用来删除某个变量。在设计这个命令时，作者认为当人们用unset删除一个不存在的变量时，一定是不正常的，程序自然应该抛出一个错误。</p><p>当人们调用unset时，其实常常处在一种模棱两可的程序状态中——不确定变量是否存在。这时，unset的设计就会让它用起来非常尴尬。大部分人在使用unset时，几乎都需要编写额外的代码来捕获unset可能抛出的错误。</p><p>如果可以重新设计unset命令，他会对它的职责做一些调整：不再把unset当成一种可能会失败的删除变量行为，而是把它当作一种确保某变量不存在的命令。当unset的职责改变后，即使变量不存在，它也可以不抛出任何错误，直接返回就好。</p><p>一个思路上的调整：<strong>在设计API时，如果稍微调整一下思考问题的角度，修改API的抽象定义，那么那些原本需要处理的错误，也许就会神奇地消失。假如API不抛出错误，调用方也就不需要处理错误，这会大大减轻大家的心智负担。</strong></p><h4 id=空对象模式>空对象模式</h4><p>调查问卷，全部为字符串，正常的得分记录是{username} {points}格式。写一个脚本，统计合格（大于等于80）的得分记录总数</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-fallback data-lang=fallback><span class=line><span class=cl>data = [&#39;piglei 96&#39;, &#39;joe 100&#39;, &#39;invalid-data&#39;, &#39;roland $invalid_points&#39;, ...]
+</span></span></code></pre></div><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=n>QUALIFIED_POINTS</span> <span class=o>=</span> <span class=mi>80</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>class</span> <span class=nc>CreateUserPointError</span><span class=p>(</span><span class=ne>Exception</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;&#34;&#34;创建得分纪录失败时抛出&#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>class</span> <span class=nc>UserPoint</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;&#34;&#34;用户得分记录&#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>def</span> <span class=fm>__init__</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>username</span><span class=p>,</span> <span class=n>points</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>        <span class=bp>self</span><span class=o>.</span><span class=n>username</span> <span class=o>=</span> <span class=n>username</span>
+</span></span><span class=line><span class=cl>        <span class=bp>self</span><span class=o>.</span><span class=n>points</span> <span class=o>=</span> <span class=n>points</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>def</span> <span class=nf>is_qualified</span><span class=p>(</span><span class=bp>self</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;&#34;&#34;返回得分是否合格&#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>        <span class=k>return</span> <span class=bp>self</span><span class=o>.</span><span class=n>points</span> <span class=o>&gt;=</span> <span class=n>QUALIFIED_POINTS</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>def</span> <span class=nf>make_userpoint</span><span class=p>(</span><span class=n>point_string</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;&#34;&#34;从字符串初始化一条得分记录
+</span></span></span><span class=line><span class=cl><span class=s2>
+</span></span></span><span class=line><span class=cl><span class=s2>    :param point_string: 形如piglei 1 的表示得分记录的字符串
+</span></span></span><span class=line><span class=cl><span class=s2>    :return: UserPoint 对象
+</span></span></span><span class=line><span class=cl><span class=s2>    :raises: 当输入数据不合法时返回 CreateUserPointError
+</span></span></span><span class=line><span class=cl><span class=s2>    &#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>    <span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=n>username</span><span class=p>,</span> <span class=n>points</span> <span class=o>=</span> <span class=n>point_string</span><span class=o>.</span><span class=n>split</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>        <span class=n>points</span> <span class=o>=</span> <span class=nb>int</span><span class=p>(</span><span class=n>points</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>except</span> <span class=ne>ValueError</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=k>raise</span> <span class=n>CreateUserPointError</span><span class=p>(</span>
+</span></span><span class=line><span class=cl>            <span class=s1>&#39;input must follow pattern &#34;</span><span class=si>{username}</span><span class=s1> </span><span class=si>{points}</span><span class=s1>&#34;&#39;</span>
+</span></span><span class=line><span class=cl>        <span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=n>points</span> <span class=o>&lt;</span> <span class=mi>0</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=k>raise</span> <span class=n>CreateUserPointError</span><span class=p>(</span><span class=s1>&#39;points can not be negative&#39;</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=n>UserPoint</span><span class=p>(</span><span class=n>username</span><span class=o>=</span><span class=n>username</span><span class=p>,</span> <span class=n>points</span><span class=o>=</span><span class=n>points</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>def</span> <span class=nf>count_qualified</span><span class=p>(</span><span class=n>points_data</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;&#34;&#34;计算得分合格的总人数
+</span></span></span><span class=line><span class=cl><span class=s2>
+</span></span></span><span class=line><span class=cl><span class=s2>    :param points_data: 字符串格式的用户得分列表
+</span></span></span><span class=line><span class=cl><span class=s2>    &#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>    <span class=n>result</span> <span class=o>=</span> <span class=mi>0</span>
+</span></span><span class=line><span class=cl>    <span class=k>for</span> <span class=n>point_string</span> <span class=ow>in</span> <span class=n>points_data</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>            <span class=n>point_obj</span> <span class=o>=</span> <span class=n>make_userpoint</span><span class=p>(</span><span class=n>point_string</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>        <span class=k>except</span> <span class=n>CreateUserPointError</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>            <span class=k>pass</span>
+</span></span><span class=line><span class=cl>        <span class=k>else</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>            <span class=n>result</span> <span class=o>+=</span> <span class=n>point_obj</span><span class=o>.</span><span class=n>is_qualified</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=n>result</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=n>data</span> <span class=o>=</span> <span class=p>[</span>
+</span></span><span class=line><span class=cl>    <span class=s1>&#39;piglei 96&#39;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>    <span class=s1>&#39;nobody 61&#39;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>    <span class=s1>&#39;cotton 83&#39;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>    <span class=s1>&#39;invalid_data&#39;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>    <span class=s1>&#39;roland $invalid_points&#39;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl>    <span class=s1>&#39;alfred -3&#39;</span><span class=p>,</span>
+</span></span><span class=line><span class=cl><span class=p>]</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=nb>print</span><span class=p>(</span><span class=n>count_qualified</span><span class=p>(</span><span class=n>data</span><span class=p>))</span>
+</span></span><span class=line><span class=cl><span class=c1># 输出结果：</span>
+</span></span><span class=line><span class=cl><span class=c1># 2</span>
+</span></span></code></pre></div><p>每当调用方使用make_userpoint()时，都必须加上try/except语句来捕获异常。</p><div class=highlight><pre tabindex=0 class=chroma><code class=language-python data-lang=python><span class=line><span class=cl><span class=n>QUALIFIED_POINTS</span> <span class=o>=</span> <span class=mi>80</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>class</span> <span class=nc>UserPoint</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;&#34;&#34;用户得分记录&#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>def</span> <span class=fm>__init__</span><span class=p>(</span><span class=bp>self</span><span class=p>,</span> <span class=n>username</span><span class=p>,</span> <span class=n>points</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>        <span class=bp>self</span><span class=o>.</span><span class=n>username</span> <span class=o>=</span> <span class=n>username</span>
+</span></span><span class=line><span class=cl>        <span class=bp>self</span><span class=o>.</span><span class=n>points</span> <span class=o>=</span> <span class=n>points</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>def</span> <span class=nf>is_qualified</span><span class=p>(</span><span class=bp>self</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>        <span class=s2>&#34;&#34;&#34;返回得分是否合格&#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>        <span class=k>return</span> <span class=bp>self</span><span class=o>.</span><span class=n>points</span> <span class=o>&gt;=</span> <span class=n>QUALIFIED_POINTS</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>class</span> <span class=nc>NullUserPoint</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;&#34;&#34;一个空的用户得分记录&#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=n>username</span> <span class=o>=</span> <span class=s1>&#39;&#39;</span>
+</span></span><span class=line><span class=cl>    <span class=n>points</span> <span class=o>=</span> <span class=mi>0</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>def</span> <span class=nf>is_qualified</span><span class=p>(</span><span class=bp>self</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>        <span class=k>return</span> <span class=kc>False</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl><span class=k>def</span> <span class=nf>make_userpoint</span><span class=p>(</span><span class=n>point_string</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;&#34;&#34;从字符串初始化一条得分记录
+</span></span></span><span class=line><span class=cl><span class=s2>
+</span></span></span><span class=line><span class=cl><span class=s2>    :param point_string: 形如piglei 1 的表示得分记录的字符串
+</span></span></span><span class=line><span class=cl><span class=s2>    :return: 如果输入合法，返回 UserPoint 对象，否则返回 NullUserPoint
+</span></span></span><span class=line><span class=cl><span class=s2>    &#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>    <span class=k>try</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=n>username</span><span class=p>,</span> <span class=n>points</span> <span class=o>=</span> <span class=n>point_string</span><span class=o>.</span><span class=n>split</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>        <span class=n>points</span> <span class=o>=</span> <span class=nb>int</span><span class=p>(</span><span class=n>points</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    <span class=k>except</span> <span class=ne>ValueError</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=k>return</span> <span class=n>NullUserPoint</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>
+</span></span><span class=line><span class=cl>    <span class=k>if</span> <span class=n>points</span> <span class=o>&lt;</span> <span class=mi>0</span><span class=p>:</span>
+</span></span><span class=line><span class=cl>        <span class=k>return</span> <span class=n>NullUserPoint</span><span class=p>()</span>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=n>UserPoint</span><span class=p>(</span><span class=n>username</span><span class=o>=</span><span class=n>username</span><span class=p>,</span> <span class=n>points</span><span class=o>=</span><span class=n>points</span><span class=p>)</span>
+</span></span><span class=line><span class=cl>    
+</span></span><span class=line><span class=cl>    
+</span></span><span class=line><span class=cl><span class=k>def</span> <span class=nf>count_qualified</span><span class=p>(</span><span class=n>points_data</span><span class=p>):</span>
+</span></span><span class=line><span class=cl>    <span class=s2>&#34;&#34;&#34;计算得分合格的总人数
+</span></span></span><span class=line><span class=cl><span class=s2>
+</span></span></span><span class=line><span class=cl><span class=s2>    :param points_data: 字符串格式的用户得分列表
+</span></span></span><span class=line><span class=cl><span class=s2>    &#34;&#34;&#34;</span>
+</span></span><span class=line><span class=cl>    <span class=k>return</span> <span class=nb>sum</span><span class=p>(</span><span class=n>make_userpoint</span><span class=p>(</span><span class=n>s</span><span class=p>)</span><span class=o>.</span><span class=n>is_qualified</span><span class=p>()</span> <span class=k>for</span> <span class=n>s</span> <span class=ow>in</span> <span class=n>points_data</span><span class=p>)</span> 
+</span></span></code></pre></div><ul><li>make_userpoint()总是会返回一个符合要求的对象（UserPoint()或NullUserPoint()）</li><li>“空对象模式”也是一种转换设计观念以避免错误处理的技巧。当函数进入边界情况时，“空对象模式”不再抛出错误，而是让其返回一个类似于正常结果的特殊对象，因此使用方自然就不必处理任何错误，人们写起代码来也会更轻松。</li></ul><h2 id=总结>总结</h2><h3 id=基础知识-1>基础知识</h3><ul><li><p>一个try语句支持多个except子句，但请记得把更精确的异常类放在前面</p></li><li><p>try语句的else分支会在没有异常时执行，因此它可用来替代标记变量</p></li><li><p>不带任何参数的raise语句会重复抛出当前异常</p></li><li><p>上下文管理器经常用来处理异常，它最常见的用途是替代finally子句</p></li><li><p>上下文管理器可以用来忽略某段代码里的异常</p></li><li><p>使用@contextmanager装饰器可以轻松定义上下文管理器</p></li></ul><h3 id=错误处理和参数校验>错误处理和参数校验</h3><ul><li>当你可以选择编写条件判断或异常捕获时，优先选异常捕获（EAFP）</li><li>不要让函数返回错误信息，直接抛出自定义异常吧</li><li>手动校验数据合法性非常烦琐，尽量使用专业模块来做这件事</li><li>不要使用assert来做参数校验，用raise替代它</li><li>处理错误需要付出额外成本，假如能通过设计避免它就再好不过了</li><li>在设计API时，需要慎重考虑是否真的有必要抛出错误</li><li>使用“空对象模式”能免去一些针对边界情况的错误处理工作</li></ul><h3 id=当你捕获异常时>当你捕获异常时</h3><ul><li>过于模糊和宽泛的异常捕获可能会让程序免于崩溃，但也可能会带来更大的麻烦</li><li>异常捕获贵在精确，只捕获可能抛出异常的语句，只捕获可能的异常类型</li><li>有时候，让程序提早崩溃未必是什么坏事</li><li>完全忽略异常是风险非常高的行为，大多数情况下，至少记录一条错误日志</li></ul><h3 id=当你抛出异常时>当你抛出异常时</h3><ul><li>保证模块内抛出的异常与模块自身的抽象级别一致</li><li>如果异常的抽象级别过高，把它替换为更低级的新异常</li><li>如果异常的抽象级别过低，把它包装成更高级的异常，然后重新抛出</li><li>不要让调用方用字符串匹配来判断异常种类，尽量提供可区分的异常</li></ul><h2 id=参考>参考</h2><ul><li>Python 工匠</li></ul></div><footer class=pb-article-foot><div class=pb-tag-list><a class=pb-tag href=/categories/python/><span>✦</span>
+<span>Python</span>
+</a><a class=pb-tag href=/tags/python/># Python</a></div><button type=button class=pb-share-btn data-share-open>
+<span>生成分享卡片</span></button></footer></article><nav class=pb-pager-row aria-label=上下篇导航><a class=pb-pager-card href=/post/python/python-eafp-lbyl-code-styles/><span class=pb-pager-card__dir>← 较新一篇</span>
+<span class=pb-pager-card__title>Python EAFP LBYL 编程风格</span>
+</a><a class="pb-pager-card pb-pager-card--next" href=/post/go/go-learning-roadmap/><span class=pb-pager-card__dir>较早一篇 →</span>
+<span class=pb-pager-card__title>Go 语言学习路线</span></a></nav><section class=pb-section style=margin-bottom:0><div class=pb-section-head><div><div class=pb-section-head__title-row><span class=pb-section-tag>延伸阅读</span><h2 class=pb-section-title>同书架推荐</h2></div></div><a class=pb-section-more href=/categories/python/>查看书架 →</a></div><div class=pb-journal-grid><a class=pb-issue-card href=/post/python/how-whitespace-improves-code-quality/><div><div class=pb-issue-card__top><span class=pb-issue-num>2025-08-04</span>
+<span class=pb-cat-pill>Python</span></div><h3 class=pb-issue-card__title>空行在代码中的重要性</h3><p class=pb-issue-card__excerpt>空行在代码开发中非常重要，日常代码复核中发现经常遇到一些代码堆在一起的情况，十分影响代码的可读性。代码不仅要让机器跑得通，更要让人类读得懂。 下面举一些 Python 的例子进行说明：</p></div><div class=pb-issue-card__foot><span>约 3 分钟</span>
+<span>阅读全文 →</span></div></a><a class=pb-issue-card href=/post/python/python%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/><div><div class=pb-issue-card__top><span class=pb-issue-num>2023-04-24</span>
+<span class=pb-cat-pill>Python</span></div><h3 class=pb-issue-card__title>Python设计模式</h3><p class=pb-issue-card__excerpt>设计模式从大的分类上可以分为 创建型设计模式、结构型设计模式、行为模式。 Python是一门动态到骨子里的编程语言，它有着一等函数对象、“鸭子类型”、可自定义的数据模型等各种灵活特性。因此，我们极少会用Python来一比 …</p></div><div class=pb-issue-card__foot><span>约 12 分钟</span>
+<span>阅读全文 →</span></div></a><a class=pb-issue-card href=/post/python/python-eafp-lbyl-code-styles/><div><div class=pb-issue-card__top><span class=pb-issue-num>2023-01-18</span>
+<span class=pb-cat-pill>Python</span></div><h3 class=pb-issue-card__title>Python EAFP LBYL 编程风格</h3><p class=pb-issue-card__excerpt>本文介绍两种编程风格 EAFP and LBYL。 EAFP：Easier to Ask for Forgiveness than Permission，请求宽恕比获得许可更容易。首先尝试执行你想做的任何操作，然后使用一 …</p></div><div class=pb-issue-card__foot><span>约 3 分钟</span>
+<span>阅读全文 →</span></div></a><a class=pb-issue-card href=/post/python/hotest-python-repos-in-september-2021/><div><div class=pb-issue-card__top><span class=pb-issue-num>2021-09-18</span>
+<span class=pb-cat-pill>Python</span></div><h3 class=pb-issue-card__title>GitHub 2021 年 9 月热门 Python 项目</h3><p class=pb-issue-card__excerpt>yt-dlp url https://github.com/yt-dlp/yt-dlp 简介 A youtube-dl fork with additional features and fixes star 数量 …</p></div><div class=pb-issue-card__foot><span>约 2 分钟</span>
+<span>阅读全文 →</span></div></a></div></section></div><aside class=pb-side-toc id=pb-side-toc aria-label=文章目录><div class=pb-side-toc__head><span class=pb-side-toc__title><span class=pb-plaque__star>✦</span>
+<span>本篇目录</span></span><div class=pb-side-toc__head-right><span class=pb-side-toc__progress data-read-progress>0%</span>
+<button type=button class=pb-side-toc__close data-toc-drawer-close aria-label=关闭目录>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div><div class=pb-side-toc__nav data-side-toc-nav><nav id=TableOfContents><ul><li><ul><li><a href=#基础知识>基础知识</a><ul><li><a href=#优先使用异常捕获>优先使用异常捕获</a></li><li><a href=#try-语句常用知识>try 语句常用知识</a></li><li><a href=#抛出异常而不是返回错误>抛出异常，而不是返回错误</a></li><li><a href=#使用上下文管理器>使用上下文管理器</a></li></ul></li><li><a href=#案例故事>案例故事</a><ul><li><a href=#提前奔溃也挺好>提前奔溃也挺好</a></li><li><a href=#异常与抽象的一致性>异常与抽象的一致性</a></li></ul></li><li><a href=#编程建议>编程建议</a><ul><li><a href=#不要随意忽略异常>不要随意忽略异常</a></li><li><a href=#不要手动做数据校验>不要手动做数据校验</a></li><li><a href=#抛出可区分的异常>抛出可区分的异常</a></li><li><a href=#不要使用-assert-来检查参数合法性>不要使用 assert 来检查参数合法性</a></li><li><a href=#无需处理是最好的错误处理>无需处理是最好的错误处理</a></li></ul></li><li><a href=#总结>总结</a><ul><li><a href=#基础知识-1>基础知识</a></li><li><a href=#错误处理和参数校验>错误处理和参数校验</a></li><li><a href=#当你捕获异常时>当你捕获异常时</a></li><li><a href=#当你抛出异常时>当你抛出异常时</a></li></ul></li><li><a href=#参考>参考</a></li></ul></li></ul></nav></div><div class=pb-side-toc__foot><button type=button class=pb-side-toc__top data-scroll-top>↑ 回到顶部</button></div></aside></div></div><aside class=pb-tts-bar id=pb-tts-bar role=region aria-label=文章朗读播放器 hidden data-mode=speech><div class=pb-tts-popover id=pb-tts-popover hidden><div class=pb-tts-popover__head><span class=pb-tts-popover__title>朗读设置</span>
+<span class=pb-tts-mode-badge data-tts-mode-badge>浏览器语音</span></div><div class=pb-tts-popover__section data-tts-speech-only><label class=pb-tts-field for=pb-tts-voice><span class=pb-tts-field__label>语音音色</span>
+<select id=pb-tts-voice class=pb-tts-select aria-label=选择朗读语音></select>
+</label><label class=pb-tts-check for=pb-tts-skip-code><input type=checkbox id=pb-tts-skip-code checked>
+<span>跳过代码块</span>
+</label><label class=pb-tts-check for=pb-tts-auto-scroll><input type=checkbox id=pb-tts-auto-scroll checked>
+<span>高亮并自动跟随段落</span></label></div></div><div class=pb-tts-bar__inner><div class=pb-tts-bar__transport><button type=button class=pb-tts-ctrl data-tts-prev aria-label=上一段 title=上一段>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/></svg>
+</button>
+<button type=button class=pb-tts-play data-tts-play aria-label=播放>
+<svg class="pb-tts-play__icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+<svg class="pb-tts-play__icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+</button>
+<button type=button class=pb-tts-ctrl data-tts-next aria-label=下一段 title=下一段>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></svg></button></div><div class=pb-tts-bar__center><div class=pb-tts-bar__meta><button type=button class=pb-tts-locate data-tts-locate title=定位当前朗读段落>
+<span data-tts-snippet>准备朗读本文…</span>
+</button>
+<span class=pb-tts-counter data-tts-counter>0 / 0</span></div><input type=range class=pb-tts-range data-tts-range min=0 max=100 value=0 step=1 aria-label=朗读进度></div><div class=pb-tts-bar__actions><button type=button class=pb-tts-rate data-tts-rate title=切换倍速 aria-label=切换播放倍速>1.0x</button>
+<button type=button class=pb-tts-ctrl data-tts-settings aria-expanded=false aria-controls=pb-tts-popover aria-label=朗读设置 title=朗读设置>
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="1" x2="7" y1="14" y2="14"/><line x1="9" x2="15" y1="8" y2="8"/><line x1="17" x2="23" y1="16" y2="16"/></svg>
+</button>
+<button type=button class=pb-tts-ctrl data-tts-close aria-label=关闭播放器 title=关闭播放器>
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div></div></aside></main><footer class=pb-footer><div class="pb-container pb-footer__inner"><div><span style=color:var(--accent)>✦</span>
+<span>Guixian 的日常记录 · 2017–2026 · Built with Hugo</span></div><div class=pb-footer__links><a href=/post/>文章归档</a>
+<a href=/categories/>专题书架</a>
+<a href=/index.xml>RSS</a></div></div></footer><div class=pb-modal id=pb-search-modal role=dialog aria-modal=true aria-labelledby=pb-search-label hidden><div class=pb-modal__dialog><div class=pb-search-bar><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink-muted);flex-shrink:0" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+<label id=pb-search-label class=sr-only for=pb-search-input>搜索全站文章</label>
+<input id=pb-search-input class=pb-search-input type=search placeholder=搜索标题、分类、标签或正文关键词… autocomplete=off spellcheck=false>
+<button type=button class=pb-kbd data-search-close>ESC</button></div><div class=pb-search-results id=pb-search-results role=listbox aria-label=搜索结果><div class=pb-search-empty>输入关键词开始检索全站文章</div></div><div class=pb-search-foot><span><kbd class=pb-kbd>↑</kbd> <kbd class=pb-kbd>↓</kbd> 选择 · <kbd class=pb-kbd>↵</kbd> 打开</span>
+<span id=pb-search-count>全站即时索引</span></div></div></div><div class="pb-modal pb-modal--center" id=pb-share-modal role=dialog aria-modal=true aria-labelledby=pb-share-title hidden><div class="pb-modal__dialog pb-share-dialog"><div class=pb-share-head><div><h3 class=pb-share-head__title id=pb-share-title>分享卡片</h3><p class=pb-share-head__sub>生成高清纸质书封卡片，方便发送给朋友或保存到笔记</p></div><button type=button class=pb-icon-btn data-share-close aria-label=关闭分享弹窗>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class=pb-share-toolbar><span style=font-size:12.5px;color:var(--ink-muted)>卡片版式</span><div class=pb-seg role=group aria-label=分享卡片主题><button type=button class="pb-seg__btn is-active" data-share-style=light>暖纸白</button>
+<button type=button class=pb-seg__btn data-share-style=dark>深炭黑</button></div></div><div class=pb-share-canvas-wrap><canvas id=pb-share-canvas class=pb-share-canvas width=960 height=1280></canvas></div><div class=pb-share-actions><button type=button class="pb-btn pb-btn--primary" data-share-copy-img>
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 00-2.828.0L6 21"/></svg>
+<span>复制图片</span>
+</button>
+<button type=button class=pb-btn data-share-copy-url>
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+<span>复制链接</span>
+</button>
+<button type=button class=pb-btn data-share-download aria-label="下载分享卡片 PNG" title="下载 PNG">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button></div><p class=pb-share-status id=pb-share-status aria-live=polite></p></div></div><div class="pb-modal pb-modal--center" id=pb-lightbox role=dialog aria-modal=true aria-label=图片预览 hidden><img id=pb-lightbox-img class=pb-lightbox__img src alt></div><script src=/js/theme-reader.js defer></script><script src=/js/search.js defer></script><script src=/js/qrcode.js defer></script><script src=/js/share-card.js defer></script><script src=/js/article-tts.js defer></script></body></html>

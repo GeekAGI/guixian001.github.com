@@ -1,0 +1,138 @@
+/* ==========================================================================
+   Chroma Syntax Highlighting (noClasses = false)
+   Paper-harmonized Warm Light & Charcoal Dark Palettes
+   ========================================================================== */
+
+.chroma {
+  color: var(--ink-primary);
+  background: transparent;
+}
+
+.chroma .err { color: #b9382c; }
+.chroma .lntd { vertical-align: top; padding: 0; margin: 0; border: 0; }
+.chroma .lntable { border-spacing: 0; padding: 0; margin: 0; border: 0; }
+.chroma .hl { background-color: var(--accent-soft); }
+.chroma .lnt,
+.chroma .ln { color: var(--ink-faint); margin-right: 0.75em; padding: 0 0.4em; user-select: none; }
+
+/* Light Theme Syntax */
+html[data-theme="light"] .chroma .k,
+html[data-theme="light"] .chroma .kc,
+html[data-theme="light"] .chroma .kd,
+html[data-theme="light"] .chroma .kn,
+html[data-theme="light"] .chroma .kp,
+html[data-theme="light"] .chroma .kr,
+html[data-theme="light"] .chroma .kt { color: #8c4b1e; font-weight: 600; }
+
+html[data-theme="light"] .chroma .na,
+html[data-theme="light"] .chroma .nb,
+html[data-theme="light"] .chroma .bp { color: #365f7d; }
+
+html[data-theme="light"] .chroma .nc,
+html[data-theme="light"] .chroma .nf,
+html[data-theme="light"] .chroma .fm,
+html[data-theme="light"] .chroma .nn { color: #2b5c4e; font-weight: 600; }
+
+html[data-theme="light"] .chroma .nv,
+html[data-theme="light"] .chroma .vc,
+html[data-theme="light"] .chroma .vg,
+html[data-theme="light"] .chroma .vi { color: #5b4372; }
+
+html[data-theme="light"] .chroma .s,
+html[data-theme="light"] .chroma .sa,
+html[data-theme="light"] .chroma .sb,
+html[data-theme="light"] .chroma .sc,
+html[data-theme="light"] .chroma .dl,
+html[data-theme="light"] .chroma .sd,
+html[data-theme="light"] .chroma .s2,
+html[data-theme="light"] .chroma .se,
+html[data-theme="light"] .chroma .sh,
+html[data-theme="light"] .chroma .si,
+html[data-theme="light"] .chroma .sx,
+html[data-theme="light"] .chroma .sr,
+html[data-theme="light"] .chroma .s1,
+html[data-theme="light"] .chroma .ss { color: #3d6b35; }
+
+html[data-theme="light"] .chroma .m,
+html[data-theme="light"] .chroma .mb,
+html[data-theme="light"] .chroma .mf,
+html[data-theme="light"] .chroma .mh,
+html[data-theme="light"] .chroma .mi,
+html[data-theme="light"] .chroma .il,
+html[data-theme="light"] .chroma .mo { color: #a15a14; }
+
+html[data-theme="light"] .chroma .o,
+html[data-theme="light"] .chroma .ow,
+html[data-theme="light"] .chroma .p { color: #6c6252; }
+
+html[data-theme="light"] .chroma .c,
+html[data-theme="light"] .chroma .ch,
+html[data-theme="light"] .chroma .cm,
+html[data-theme="light"] .chroma .c1,
+html[data-theme="light"] .chroma .cs,
+html[data-theme="light"] .chroma .cp,
+html[data-theme="light"] .chroma .cpf { color: #8c8271; font-style: italic; }
+
+html[data-theme="light"] .chroma .gd { color: #a33329; background: rgba(163, 51, 41, 0.08); }
+html[data-theme="light"] .chroma .gi { color: #2f6c3a; background: rgba(47, 108, 58, 0.08); }
+
+/* Dark Theme Syntax */
+html[data-theme="dark"] .chroma .k,
+html[data-theme="dark"] .chroma .kc,
+html[data-theme="dark"] .chroma .kd,
+html[data-theme="dark"] .chroma .kn,
+html[data-theme="dark"] .chroma .kp,
+html[data-theme="dark"] .chroma .kr,
+html[data-theme="dark"] .chroma .kt { color: #e2a46b; font-weight: 600; }
+
+html[data-theme="dark"] .chroma .na,
+html[data-theme="dark"] .chroma .nb,
+html[data-theme="dark"] .chroma .bp { color: #89b7d6; }
+
+html[data-theme="dark"] .chroma .nc,
+html[data-theme="dark"] .chroma .nf,
+html[data-theme="dark"] .chroma .fm,
+html[data-theme="dark"] .chroma .nn { color: #7ec2a9; font-weight: 600; }
+
+html[data-theme="dark"] .chroma .nv,
+html[data-theme="dark"] .chroma .vc,
+html[data-theme="dark"] .chroma .vg,
+html[data-theme="dark"] .chroma .vi { color: #c5a6db; }
+
+html[data-theme="dark"] .chroma .s,
+html[data-theme="dark"] .chroma .sa,
+html[data-theme="dark"] .chroma .sb,
+html[data-theme="dark"] .chroma .sc,
+html[data-theme="dark"] .chroma .dl,
+html[data-theme="dark"] .chroma .sd,
+html[data-theme="dark"] .chroma .s2,
+html[data-theme="dark"] .chroma .se,
+html[data-theme="dark"] .chroma .sh,
+html[data-theme="dark"] .chroma .si,
+html[data-theme="dark"] .chroma .sx,
+html[data-theme="dark"] .chroma .sr,
+html[data-theme="dark"] .chroma .s1,
+html[data-theme="dark"] .chroma .ss { color: #9fc47e; }
+
+html[data-theme="dark"] .chroma .m,
+html[data-theme="dark"] .chroma .mb,
+html[data-theme="dark"] .chroma .mf,
+html[data-theme="dark"] .chroma .mh,
+html[data-theme="dark"] .chroma .mi,
+html[data-theme="dark"] .chroma .il,
+html[data-theme="dark"] .chroma .mo { color: #e3bd6d; }
+
+html[data-theme="dark"] .chroma .o,
+html[data-theme="dark"] .chroma .ow,
+html[data-theme="dark"] .chroma .p { color: #b5ab99; }
+
+html[data-theme="dark"] .chroma .c,
+html[data-theme="dark"] .chroma .ch,
+html[data-theme="dark"] .chroma .cm,
+html[data-theme="dark"] .chroma .c1,
+html[data-theme="dark"] .chroma .cs,
+html[data-theme="dark"] .chroma .cp,
+html[data-theme="dark"] .chroma .cpf { color: #7d7567; font-style: italic; }
+
+html[data-theme="dark"] .chroma .gd { color: #e58379; background: rgba(229, 131, 121, 0.12); }
+html[data-theme="dark"] .chroma .gi { color: #8ccb94; background: rgba(140, 203, 148, 0.12); }
