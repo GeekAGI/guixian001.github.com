@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>tool on Guixian 的日常记录</title>
+    <link>https://blog.chenguixian.com/categories/tool/</link>
+    <description>Recent content in tool on Guixian 的日常记录</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Thu, 21 Jul 2022 21:53:34 +0800</lastBuildDate><atom:link href="https://blog.chenguixian.com/categories/tool/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Mac 工具记录</title>
+      <link>https://blog.chenguixian.com/post/tools/mac-tools/</link>
+      <pubDate>Thu, 21 Jul 2022 21:53:34 +0800</pubDate>
+      
+      <guid>https://blog.chenguixian.com/post/tools/mac-tools/</guid>
+      <description>Mac 工具记录 Mac 使用技巧 图标 mac ⌘ command() ⌥ option/alt ⌃ control/ctrl ⇧ Shift ⇪ Caps Lock fn fn ⌫ Backspace ↵ Enter ↹ Tab 快捷键 command（⌘） 快捷键 描述 ⌘空格键 显示“聚焦”搜</description>
+    </item>
+    
+    <item>
+      <title>使用 TODO List 结合轻笔记进行知识积累</title>
+      <link>https://blog.chenguixian.com/post/tools/todo-flomo/</link>
+      <pubDate>Thu, 09 Jun 2022 10:40:23 +0800</pubDate>
+      
+      <guid>https://blog.chenguixian.com/post/tools/todo-flomo/</guid>
+      <description>TODO List 与笔记 使用 TODO List 类的工具可以较好的管理我们的计划事项，但是也会存在一个问题。当欧美原先做过类似的某一项工作，记不起来当时做了什么，有什么积</description>
+    </item>
+    
+    <item>
+      <title>PicGo-Core (Command line) macOS 配置七牛云图床</title>
+      <link>https://blog.chenguixian.com/post/tools/picgo-cmd-line/</link>
+      <pubDate>Fri, 27 Aug 2021 00:06:22 +0800</pubDate>
+      
+      <guid>https://blog.chenguixian.com/post/tools/picgo-cmd-line/</guid>
+      <description>PicGo-Core 是一个开源图片上传 node 模块. 安装 PicGo-Core (Command line) 如果有安装 node 或者 yarn 可以直接使用以下命令安装： 1 2 3 4 npm install picgo -g # or yarn global add picgo 配置 在配置七牛云上传之前，如果</description>
+    </item>
+    
+    <item>
+      <title>iTerm2 中使用 ClashX proxy</title>
+      <link>https://blog.chenguixian.com/post/tools/iterm2-clashx/</link>
+      <pubDate>Wed, 25 Aug 2021 21:53:34 +0800</pubDate>
+      
+      <guid>https://blog.chenguixian.com/post/tools/iterm2-clashx/</guid>
+      <description>iTerm2 配置 http 代理 终端下的很多应用会通过 http_proxy、https_proxy 环境变量的影响，比如 curl/brew/wget。如果设置了这</description>
+    </item>
+    
+  </channel>
+</rss>

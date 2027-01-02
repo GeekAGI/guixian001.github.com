@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Picgo on Guixian 的日常记录</title><link>https://blog.chenguixian.com/tags/picgo/</link><description>Recent content in Picgo on Guixian 的日常记录</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Fri, 27 Aug 2021 00:06:22 +0800</lastBuildDate><atom:link href="https://blog.chenguixian.com/tags/picgo/index.xml" rel="self" type="application/rss+xml"/><item><title>PicGo-Core (Command line) macOS 配置七牛云图床</title><link>https://blog.chenguixian.com/post/tools/picgo-cmd-line/</link><pubDate>Fri, 27 Aug 2021 00:06:22 +0800</pubDate><guid>https://blog.chenguixian.com/post/tools/picgo-cmd-line/</guid><description>&lt;p&gt;PicGo-Core 是一个开源图片上传 node 模块.&lt;/p&gt;
+&lt;h2 id="安装-picgo-core-command-line"&gt;安装 PicGo-Core (Command line)&lt;/h2&gt;
+&lt;p&gt;如果有安装 node 或者 yarn 可以直接使用以下命令安装：&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;npm install picgo -g
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="c1"&gt;# or&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;yarn global add picgo
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="配置"&gt;配置&lt;/h2&gt;
+&lt;p&gt;在配置七牛云上传之前，如果还没申请过 qiniu 的对象存储，先去 qiniu 注册创建，并且获取到个人账号的 key。&lt;/p&gt;</description></item></channel></rss>
